@@ -184,60 +184,74 @@ pip install -r requirements.txt
 
 ### 3. Third-Party Utilities
 
-Download the appropriate release for your operating system and CPU architecture. Place each executable inside its corresponding directory under `bin/`.
+iToolkit does not automatically download or bundle these utilities. You must download them separately and place them in their corresponding directories inside `bin/`.
 
-| Utility | Download |
+Download the appropriate version for your operating system and CPU architecture.
+
+| Utility | Download / Instructions |
 |---|---|
 | palera1n | [Official Releases](https://github.com/palera1n/palera1n/releases) |
-| checkra1n | [Official Website](https://checkra.in/releases/) |
-| FutureRestore | [Official Releases](https://github.com/futurerestore/futurerestore/releases) |
-| idevicerestore | [Official Releases](https://github.com/libimobiledevice/idevicerestore/releases) |
-| PlumeSign | [Official Releases](https://github.com/claration/impactor/releases) |
+| checkra1n | [Official Downloads](https://checkra.in/releases/#all-downloads) |
+| FutureRestore | [GitHub Actions](https://github.com/futurerestore/futurerestore/actions). The executable goes directly inside `bin/`, not in a subdirectory. `linux_fix.sh` is optional. |
+| idevicerestore | [GitHub Repository](https://github.com/libimobiledevice/idevicerestore). Clone the repository using `git`, then run `./autogen.sh` to generate the build configuration before compiling it with `make`. The GitHub Releases page contains outdated versions, so build from source instead. |
+| PlumeSign | [v2.7.2 Release](https://github.com/claration/impactor/releases/tag/v2.7.2). Version 2.7.3 only provides an AppImage file. |
 | turdusra1n / turdus_merula | [Official Releases](https://sep.lol/releases/) |
-| TrollRestore | [Official Releases](https://github.com/JJTech0130/TrollRestore/releases) |
+| TrollRestore | [Official Releases](https://github.com/JJTech0130/TrollRestore/releases). Version 1.0.0 was the only version released. Its Python script is named `trollstore.py`; keep its dedicated virtual environment inside its directory. |
 
-Example directory structure:
+### 4. Directory Structure
+
+Your `bin/` directory should follow this structure:
 
 ```text
 iToolkit/
 └── bin/
-    ├── palera1n/
-    │   └── palera1n
     ├── checkra1n/
     │   └── checkra1n
-    ├── futurerestore/
-    │   └── futurerestore
+    ├── futurerestore
     ├── idevicerestore/
-    │   └── idevicerestore
+    │   └── src/
+    │       └── idevicerestore
+    ├── palera1n/
+    │   └── bin/
+    │       └── palera1n
     ├── plumesign/
     │   └── plumesign
     ├── turdus/
-    │   ├── turdusra1n
-    │   └── turdus_merula
+    │   ├── bin/
+    │   │   ├── turdusra1n
+    │   │   └── turdus_merula
+    │   ├── block/
+    │   ├── image4/
+    │   ├── hash.txt
+    │   └── ...
     └── TrollRestore/
-        └── TrollRestore
+        ├── trollstore.py
+        ├── requirements.txt
+        ├── sparserestore/
+        └── venv/
 ```
 
-Make sure downloaded executables have permission to run:
+**Note:** Some tools contain additional files and directories that must remain alongside their executables.
+
+### 5. Executable Permissions
+
+On Linux and macOS, make sure the downloaded standalone executables have permission to run.
+
+For example:
 
 ```bash
-chmod +x bin/*/*
+chmod +x bin/checkra1n/checkra1n
+chmod +x bin/futurerestore
+chmod +x bin/idevicerestore/src/idevicerestore
+chmod +x bin/palera1n/bin/palera1n
+chmod +x bin/plumesign/plumesign
+chmod +x bin/turdus/bin/turdusra1n
+chmod +x bin/turdus/bin/turdus_merula
 ```
 
-Some release packages may contain additional nested directories. Place the actual executable where iToolkit can discover it.
+The TrollRestore Python script is launched using its dedicated virtual environment's Python interpreter, so it does not need to be executable.
 
-### 4. Launch iToolkit
-
-Once dependencies are installed:
-
-```bash
-./iToolkit.sh
-```
-
-To check dependency and device availability:
-
-```bash
-./iToolkit.sh --check
+Once everything is in place, iToolkit can detect the available utilities automatically.
 ```
 
 **Note:** Some utilities are platform-specific or have limited device compatibility. Installing a dependency does not guarantee that every feature will work with every device.
