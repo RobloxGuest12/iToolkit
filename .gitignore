@@ -24,6 +24,10 @@ dist/
 .DS_Store
 Thumbs.db
 
+# Dependencies
+bin/*
+!bin/.gitkeep
+
 # Logs and temporary files
 *.log
 *.tmp
