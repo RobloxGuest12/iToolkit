@@ -2,6 +2,10 @@
 
 **A cross-platform toolkit for managing and working with Apple mobile devices, directly from your terminal.**
 
+> [!CAUTION]
+> **Beta Software:** This project is currently in active beta. Expect breaking changes, bugs, and incomplete features.
+> 
+
 iToolkit is a Python-based Terminal User Interface (TUI) application designed for Linux and macOS. It combines an interactive interface, device detection, compatibility checking, and various device-management tools in one place.
 
 Built with [Textual](https://textual.textualize.io/), iToolkit supports mouse interaction, keyboard navigation, and customizable terminal styling through TCSS.
