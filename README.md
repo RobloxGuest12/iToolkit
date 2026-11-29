@@ -1,7 +1,7 @@
 ![Banner Image](https://u.cubeupload.com/Roblox_Guest12/playstorefeaturegrap.png)
-# iToolkit
+<h1 align="center">iToolkit</h1>
 
-**A cross-platform toolkit for managing and working with Apple mobile devices, directly from your terminal.**
+<h3 align="center">A cross-platform toolkit for managing and working with Apple mobile devices, directly from your terminal.</h3>
 
 > [!CAUTION]
 > **Beta Software:** This project is currently in active beta. Expect breaking changes, bugs, and incomplete features.
