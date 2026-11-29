@@ -127,9 +127,112 @@ cd iToolkit
 The script handles the installation process and prepares the required dependencies.
 Follow any instructions displayed in the terminal.
 
+## Installing Dependencies
+
+iToolkit does not bundle third-party utilities. You must install its external dependencies manually before using features that require them.
+
+### 1. System Dependencies
+
+Install the following dependencies using your Linux package manager or Homebrew on macOS.
+
+| Dependency | Purpose |
+|---|---|
+| Python 3.10+ | Runs iToolkit |
+| libimobiledevice | Communicates with connected Apple devices |
+| libirecovery | Recovery and DFU communication |
+| libusb | USB access for device utilities |
+| usbmuxd | USB device communication service |
+| usbutils | Provides `lsusb` (Linux only) |
+
+**Debian / Ubuntu / Linux Mint:**
+
+```bash
+sudo apt update
+sudo apt install python3 python3-venv python3-pip \
+    libimobiledevice-utils usbmuxd \
+    libirecovery-utils libusb-1.0-0 usbutils
+```
+
+**macOS (Homebrew):**
+
+```bash
+brew install python libimobiledevice libirecovery \
+    libusb usbmuxd
+```
+
+### 2. Python Dependencies
+
+iToolkit uses Textual for its terminal interface.
+
+The `iToolkit.sh` launcher automatically creates a virtual environment and installs the Python requirements from `requirements.txt`.
+
+You can also install them manually:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+### 3. Third-Party Utilities
+
+Download the appropriate release for your operating system and CPU architecture. Place each executable inside its corresponding directory under `bin/`.
+
+| Utility | Download |
+|---|---|
+| palera1n | [Official Releases](https://github.com/palera1n/palera1n/releases) |
+| checkra1n | [Official Website](https://checkra.in/releases/) |
+| FutureRestore | [Official Releases](https://github.com/futurerestore/futurerestore/releases) |
+| idevicerestore | [Official Releases](https://github.com/libimobiledevice/idevicerestore/releases) |
+| PlumeSign | [Official Releases](https://github.com/claration/impactor/releases) |
+| turdusra1n / turdus_merula | [Official Releases](https://sep.lol/releases/) |
+| TrollRestore | [Official Releases](https://github.com/JJTech0130/TrollRestore/releases) |
+
+Example directory structure:
+
+```text
+iToolkit/
+└── bin/
+    ├── palera1n/
+    │   └── palera1n
+    ├── checkra1n/
+    │   └── checkra1n
+    ├── futurerestore/
+    │   └── futurerestore
+    ├── idevicerestore/
+    │   └── idevicerestore
+    ├── plumesign/
+    │   └── plumesign
+    ├── turdus/
+    │   ├── turdusra1n
+    │   └── turdus_merula
+    └── TrollRestore/
+        └── TrollRestore
+```
+
+Make sure downloaded executables have permission to run:
+
+```bash
+chmod +x bin/*/*
+```
+
+Some release packages may contain additional nested directories. Place the actual executable where iToolkit can discover it.
+
 ### 4. Launch iToolkit
 
-After installation, follow the launch instructions provided by the installation script.
+Once dependencies are installed:
+
+```bash
+./iToolkit.sh
+```
+
+To check dependency and device availability:
+
+```bash
+./iToolkit.sh --check
+```
+
+**Note:** Some utilities are platform-specific or have limited device compatibility. Installing a dependency does not guarantee that every feature will work with every device.
 
 ## Usage
 
