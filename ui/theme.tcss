@@ -1,0 +1,222 @@
+/* iToolkit theme — modern dark palette with cyan/violet accents. */
+
+$bg: #0e1118;
+$bg-raised: #161a25;
+$bg-card: #1b2130;
+$fg: #e8ecf5;
+$fg-dim: #8b93a7;
+$accent: #5ac8fa;
+$accent-2: #8f7bff;
+$ok: #3ddc84;
+$warn: #ffb454;
+$err: #ff5c7a;
+$border: #2a3145;
+
+Screen {
+    background: $bg;
+    color: $fg;
+}
+
+/* ---------- header ---------- */
+#app-header {
+    height: 1;
+    background: #121726;
+    color: $accent;
+    text-style: bold;
+    padding: 0 1;
+}
+
+/* ---------- body ---------- */
+.hidden {
+    display: none;
+}
+
+#app-body {
+    height: 1fr;
+}
+
+#side {
+    width: 38;
+    min-width: 30;
+    padding: 1;
+    background: $bg-raised;
+    border-right: tall $border;
+}
+
+.panel {
+    height: auto;
+    margin-bottom: 1;
+    padding: 0 1 1 1;
+    background: $bg-card;
+    border: round $border;
+}
+
+.panel-title {
+    color: $accent;
+    text-style: bold;
+    padding-top: 1;
+}
+
+.dim {
+    color: $fg-dim;
+}
+
+#tool-pane {
+    width: 1fr;
+    padding: 1;
+}
+
+#tool-list {
+    height: 1fr;
+    background: transparent;
+    scrollbar-color: $accent-2;
+}
+
+.tool-item {
+    height: auto;
+    min-height: 4;
+    padding: 1 1 1 1;
+    margin: 0 0 1 0;
+    background: $bg-card;
+    border: round $border;
+    text-style: none;
+}
+
+.tool-item.--highlight {
+    background: #232b40;
+    border: tall $accent;
+}
+
+.tool-item.--selected {
+    background: #263153;
+    border: tall $accent-2;
+}
+
+.tool-name {
+    text-style: bold;
+    color: $fg;
+}
+
+.tool-desc {
+    color: $fg-dim;
+}
+
+.badge-ok {
+    color: $bg;
+    background: $ok;
+    text-style: bold;
+    padding: 0 1 0 1;
+}
+
+.badge-setup {
+    color: $bg;
+    background: $warn;
+    text-style: bold;
+    padding: 0 1 0 1;
+}
+
+.badge-mode {
+    color: $bg;
+    background: $accent-2;
+    text-style: bold;
+    padding: 0 1 0 1;
+}
+
+/* ---------- progress + log ---------- */
+#progress-row {
+    height: 1;
+    padding: 0 1;
+    background: $bg-raised;
+}
+
+#progress-row.hidden {
+    display: none;
+}
+
+#log {
+    height: 12;
+    background: #0a0d14;
+    border-top: tall $border;
+    scrollbar-color: $accent;
+}
+
+#status-bar {
+    height: 1;
+    padding: 0 1;
+    background: #121726;
+    color: $fg-dim;
+}
+
+/* ---------- modals ---------- */
+.modal {
+    width: 76;
+    max-width: 94%;
+    height: auto;
+    max-height: 90%;
+    background: $bg-raised;
+    border: tall $accent-2;
+    padding: 1 2 1 2;
+    margin: 2 0;
+}
+
+.modal-title {
+    text-style: bold;
+    color: $accent;
+    padding-bottom: 1;
+}
+
+.warn-text {
+    color: $warn;
+}
+
+.err-text {
+    color: $err;
+}
+
+.ok-text {
+    color: $ok;
+}
+
+.row {
+    height: auto;
+    margin: 1 0 1 0;
+}
+
+.deps-row {
+    height: 3;
+    align-horizontal: left;
+    padding: 0 1;
+}
+
+.dep-status-ok { color: $ok; }
+.dep-status-missing { color: $warn; }
+
+#file-list {
+    height: 1fr;
+    margin-top: 1;
+    scrollbar-color: $accent;
+}
+
+.path-label {
+    color: $accent;
+    text-style: bold;
+}
+
+Button {
+    margin: 0 1 0 0;
+}
+
+Button.primary {
+    background: $accent-2;
+    color: #fff;
+}
+
+Button.error {
+    background: $err;
+    color: #fff;
+}
+
+Input {
+    background: $bg-card;
+    border: tall $border;
+}
