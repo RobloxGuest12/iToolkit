@@ -107,7 +107,9 @@ iToolkit checks compatibility before making tools available.
 
 ## Installation
 
-### 1. Clone the repository
+### Installing Newest Version (Recommended)
+
+#### 1. Clone the repository
 
 Open your terminal and run:
 
@@ -115,13 +117,13 @@ Open your terminal and run:
 git clone https://github.com/RobloxGuest12/iToolkit.git
 ```
 
-### 2. Open the cloned repository
+#### 2. Open the cloned repository
 
 ```bash
 cd iToolkit
 ```
 
-### 3. Run the installation script
+#### 3. Run the installation script
 
 ```bash
 ./iToolkit.sh
@@ -129,6 +131,9 @@ cd iToolkit
 
 The script handles the installation process and prepares the required dependencies.
 Follow any instructions displayed in the terminal.
+
+### Installing Legacy Versions
+Just download it from the Release page
 
 ## Installing Dependencies
 
